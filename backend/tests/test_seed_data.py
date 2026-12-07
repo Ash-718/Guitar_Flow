@@ -28,7 +28,7 @@ def test_every_song_matches_schema(songs):
         song = Song.model_validate(raw)
         assert song.title
         assert song.artist
-        assert len(song.sections) >= 1
+        assert song.sections or (song.content and song.content.strip())
 
 
 def test_songs_are_original_platform_content(songs):

@@ -1,0 +1,1511 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "GuitarFlow API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/api/songs": {
+            "get": {
+                "tags": [
+                    "songs"
+                ],
+                "summary": "List Songs",
+                "operationId": "list_songs_api_songs_get",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Search"
+                        }
+                    },
+                    {
+                        "name": "difficulty",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "beginner",
+                                        "intermediate",
+                                        "advanced"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Difficulty"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SongSummary"
+                                    },
+                                    "title": "Response List Songs Api Songs Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/songs/{song_id}": {
+            "get": {
+                "tags": [
+                    "songs"
+                ],
+                "summary": "Get Song",
+                "operationId": "get_song_api_songs__song_id__get",
+                "parameters": [
+                    {
+                        "name": "song_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Song Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Song"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chords": {
+            "get": {
+                "tags": [
+                    "chords"
+                ],
+                "summary": "List Chords",
+                "operationId": "list_chords_api_chords_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/ChordLibraryEntry"
+                                    },
+                                    "type": "array",
+                                    "title": "Response List Chords Api Chords Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/chords/{name}": {
+            "get": {
+                "tags": [
+                    "chords"
+                ],
+                "summary": "Get Chord",
+                "operationId": "get_chord_api_chords__name__get",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ChordLibraryEntry"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/transpose": {
+            "post": {
+                "tags": [
+                    "theory"
+                ],
+                "summary": "Transpose",
+                "operationId": "transpose_api_transpose_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TransposeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransposeResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/simplify": {
+            "post": {
+                "tags": [
+                    "theory"
+                ],
+                "summary": "Simplify",
+                "operationId": "simplify_api_simplify_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SimplifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SimplifyResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/songs/{song_id}/versions": {
+            "get": {
+                "tags": [
+                    "versions"
+                ],
+                "summary": "List Song Versions",
+                "operationId": "list_song_versions_api_songs__song_id__versions_get",
+                "parameters": [
+                    {
+                        "name": "song_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Song Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/UserSongVersion"
+                                    },
+                                    "title": "Response List Song Versions Api Songs  Song Id  Versions Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "versions"
+                ],
+                "summary": "Create Song Version",
+                "operationId": "create_song_version_api_songs__song_id__versions_post",
+                "parameters": [
+                    {
+                        "name": "song_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Song Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VersionCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserSongVersion"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/versions/{version_id}": {
+            "put": {
+                "tags": [
+                    "versions"
+                ],
+                "summary": "Update Version",
+                "operationId": "update_version_api_versions__version_id__put",
+                "parameters": [
+                    {
+                        "name": "version_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Version Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VersionUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserSongVersion"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "versions"
+                ],
+                "summary": "Delete Version",
+                "operationId": "delete_version_api_versions__version_id__delete",
+                "parameters": [
+                    {
+                        "name": "version_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Version Id"
+                        }
+                    },
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/sync": {
+            "post": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Sync User",
+                "operationId": "sync_user_api_users_sync_post",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserSyncRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/me": {
+            "get": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Get Me",
+                "operationId": "get_me_api_users_me_get",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/me/preferences": {
+            "put": {
+                "tags": [
+                    "users"
+                ],
+                "summary": "Update My Preferences",
+                "operationId": "update_my_preferences_api_users_me_preferences_put",
+                "parameters": [
+                    {
+                        "name": "authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Authorization"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PreferencesUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/health": {
+            "get": {
+                "summary": "Health Check",
+                "operationId": "health_check_api_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "type": "object",
+                                    "title": "Response Health Check Api Health Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Barre": {
+                "properties": {
+                    "fret": {
+                        "type": "integer",
+                        "title": "Fret"
+                    },
+                    "fromString": {
+                        "type": "integer",
+                        "title": "Fromstring"
+                    },
+                    "toString": {
+                        "type": "integer",
+                        "title": "Tostring"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "fret",
+                    "fromString",
+                    "toString"
+                ],
+                "title": "Barre"
+            },
+            "ChordDiagram": {
+                "properties": {
+                    "frets": {
+                        "items": {
+                            "type": "integer"
+                        },
+                        "type": "array",
+                        "title": "Frets",
+                        "description": "Fret per string, -1 for muted, 0 for open, len 6"
+                    },
+                    "fingers": {
+                        "items": {
+                            "type": "integer"
+                        },
+                        "type": "array",
+                        "title": "Fingers",
+                        "description": "Finger number per string, 0 if none/open/muted, len 6"
+                    },
+                    "barre": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Barre"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "base_fret": {
+                        "type": "integer",
+                        "title": "Base Fret",
+                        "description": "Fret shown at top of diagram",
+                        "default": 1
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "frets",
+                    "fingers"
+                ],
+                "title": "ChordDiagram",
+                "description": "Fretboard geometry for a 6-string guitar, low-E (string 6) to high-E (string 1)."
+            },
+            "ChordLibraryEntry": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "root": {
+                        "type": "string",
+                        "title": "Root"
+                    },
+                    "quality": {
+                        "type": "string",
+                        "title": "Quality"
+                    },
+                    "difficulty": {
+                        "type": "string",
+                        "enum": [
+                            "beginner",
+                            "intermediate",
+                            "advanced"
+                        ],
+                        "title": "Difficulty"
+                    },
+                    "simplifies_to": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Simplifies To"
+                    },
+                    "diagram": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ChordDiagram"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "root",
+                    "quality",
+                    "difficulty"
+                ],
+                "title": "ChordLibraryEntry"
+            },
+            "ChordOverride": {
+                "properties": {
+                    "section_index": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Section Index"
+                    },
+                    "line_index": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Line Index"
+                    },
+                    "chord_index": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Chord Index"
+                    },
+                    "chord": {
+                        "type": "string",
+                        "title": "Chord"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "section_index",
+                    "line_index",
+                    "chord_index",
+                    "chord"
+                ],
+                "title": "ChordOverride",
+                "description": "Overrides the chord at one position in the original song."
+            },
+            "ChordPlacement": {
+                "properties": {
+                    "chord": {
+                        "type": "string",
+                        "title": "Chord"
+                    },
+                    "position": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Position",
+                        "description": "Character offset into the lyric line"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "chord",
+                    "position"
+                ],
+                "title": "ChordPlacement",
+                "description": "A single chord positioned above a lyric line."
+            },
+            "ChordSuggestion": {
+                "properties": {
+                    "original": {
+                        "type": "string",
+                        "title": "Original"
+                    },
+                    "simplified": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Simplified"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "original"
+                ],
+                "title": "ChordSuggestion"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "Line": {
+                "properties": {
+                    "lyrics": {
+                        "type": "string",
+                        "title": "Lyrics"
+                    },
+                    "chords": {
+                        "items": {
+                            "$ref": "#/components/schemas/ChordPlacement"
+                        },
+                        "type": "array",
+                        "title": "Chords"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "lyrics"
+                ],
+                "title": "Line"
+            },
+            "PreferencesUpdate": {
+                "properties": {
+                    "scroll_speed": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Scroll Speed"
+                    },
+                    "dark_mode": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Dark Mode"
+                    }
+                },
+                "type": "object",
+                "title": "PreferencesUpdate"
+            },
+            "Section": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "lines": {
+                        "items": {
+                            "$ref": "#/components/schemas/Line"
+                        },
+                        "type": "array",
+                        "title": "Lines"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "lines"
+                ],
+                "title": "Section"
+            },
+            "SimplifyRequest": {
+                "properties": {
+                    "chords": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Chords"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "chords"
+                ],
+                "title": "SimplifyRequest"
+            },
+            "SimplifyResponse": {
+                "properties": {
+                    "suggestions": {
+                        "items": {
+                            "$ref": "#/components/schemas/ChordSuggestion"
+                        },
+                        "type": "array",
+                        "title": "Suggestions"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "suggestions"
+                ],
+                "title": "SimplifyResponse"
+            },
+            "Song": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "artist": {
+                        "type": "string",
+                        "title": "Artist"
+                    },
+                    "key": {
+                        "type": "string",
+                        "title": "Key"
+                    },
+                    "bpm": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Bpm"
+                    },
+                    "capo": {
+                        "type": "integer",
+                        "maximum": 11.0,
+                        "minimum": 0.0,
+                        "title": "Capo",
+                        "default": 0
+                    },
+                    "difficulty": {
+                        "type": "string",
+                        "enum": [
+                            "beginner",
+                            "intermediate",
+                            "advanced"
+                        ],
+                        "title": "Difficulty"
+                    },
+                    "tags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Tags"
+                    },
+                    "strumming_pattern": {
+                        "$ref": "#/components/schemas/StrummingPattern"
+                    },
+                    "sections": {
+                        "items": {
+                            "$ref": "#/components/schemas/Section"
+                        },
+                        "type": "array",
+                        "title": "Sections"
+                    },
+                    "content": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Content",
+                        "description": "Bracket chord syntax content e.g. [Am]lyrics"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source",
+                        "description": "'platform' demo content or 'user_uploaded'",
+                        "default": "platform"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "artist",
+                    "key",
+                    "bpm",
+                    "difficulty"
+                ],
+                "title": "Song"
+            },
+            "SongSummary": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "artist": {
+                        "type": "string",
+                        "title": "Artist"
+                    },
+                    "key": {
+                        "type": "string",
+                        "title": "Key"
+                    },
+                    "bpm": {
+                        "type": "integer",
+                        "title": "Bpm"
+                    },
+                    "difficulty": {
+                        "type": "string",
+                        "enum": [
+                            "beginner",
+                            "intermediate",
+                            "advanced"
+                        ],
+                        "title": "Difficulty"
+                    },
+                    "tags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Tags"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "artist",
+                    "key",
+                    "bpm",
+                    "difficulty"
+                ],
+                "title": "SongSummary",
+                "description": "Lightweight shape for search/list results - omits full lyrics/chords."
+            },
+            "StrummingPattern": {
+                "properties": {
+                    "pattern": {
+                        "type": "string",
+                        "title": "Pattern",
+                        "description": "Space-separated D/U tokens, e.g. 'D D U U D U'"
+                    },
+                    "bpm": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Bpm"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "pattern",
+                    "bpm"
+                ],
+                "title": "StrummingPattern"
+            },
+            "TransposeRequest": {
+                "properties": {
+                    "chords": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Chords"
+                    },
+                    "semitones": {
+                        "type": "integer",
+                        "title": "Semitones"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "chords",
+                    "semitones"
+                ],
+                "title": "TransposeRequest"
+            },
+            "TransposeResponse": {
+                "properties": {
+                    "chords": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Chords"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "chords"
+                ],
+                "title": "TransposeResponse"
+            },
+            "User": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "firebase_uid": {
+                        "type": "string",
+                        "title": "Firebase Uid"
+                    },
+                    "display_name": {
+                        "type": "string",
+                        "title": "Display Name",
+                        "default": ""
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email",
+                        "default": ""
+                    },
+                    "preferences": {
+                        "$ref": "#/components/schemas/UserPreferences"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "firebase_uid"
+                ],
+                "title": "User"
+            },
+            "UserPreferences": {
+                "properties": {
+                    "scroll_speed": {
+                        "type": "number",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Scroll Speed",
+                        "description": "Auto-scroll speed in pixels/second",
+                        "default": 40.0
+                    },
+                    "dark_mode": {
+                        "type": "boolean",
+                        "title": "Dark Mode",
+                        "default": true
+                    }
+                },
+                "type": "object",
+                "title": "UserPreferences"
+            },
+            "UserSongVersion": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "user_id": {
+                        "type": "string",
+                        "title": "User Id"
+                    },
+                    "song_id": {
+                        "type": "string",
+                        "title": "Song Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name",
+                        "default": "My Version"
+                    },
+                    "transpose_semitones": {
+                        "type": "integer",
+                        "title": "Transpose Semitones",
+                        "default": 0
+                    },
+                    "capo_override": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 11.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Capo Override"
+                    },
+                    "chord_overrides": {
+                        "items": {
+                            "$ref": "#/components/schemas/ChordOverride"
+                        },
+                        "type": "array",
+                        "title": "Chord Overrides"
+                    },
+                    "simplify_applied": {
+                        "type": "boolean",
+                        "title": "Simplify Applied",
+                        "default": false
+                    },
+                    "is_default": {
+                        "type": "boolean",
+                        "title": "Is Default",
+                        "default": false
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "user_id",
+                    "song_id"
+                ],
+                "title": "UserSongVersion"
+            },
+            "UserSyncRequest": {
+                "properties": {
+                    "display_name": {
+                        "type": "string",
+                        "title": "Display Name",
+                        "default": ""
+                    },
+                    "email": {
+                        "type": "string",
+                        "title": "Email",
+                        "default": ""
+                    }
+                },
+                "type": "object",
+                "title": "UserSyncRequest"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            },
+            "VersionCreate": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name",
+                        "default": "My Version"
+                    },
+                    "transpose_semitones": {
+                        "type": "integer",
+                        "title": "Transpose Semitones",
+                        "default": 0
+                    },
+                    "capo_override": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 11.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Capo Override"
+                    },
+                    "chord_overrides": {
+                        "items": {
+                            "$ref": "#/components/schemas/ChordOverride"
+                        },
+                        "type": "array",
+                        "title": "Chord Overrides"
+                    },
+                    "simplify_applied": {
+                        "type": "boolean",
+                        "title": "Simplify Applied",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "title": "VersionCreate"
+            },
+            "VersionUpdate": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "transpose_semitones": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Transpose Semitones"
+                    },
+                    "capo_override": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 11.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Capo Override"
+                    },
+                    "chord_overrides": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/ChordOverride"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chord Overrides"
+                    },
+                    "simplify_applied": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Simplify Applied"
+                    }
+                },
+                "type": "object",
+                "title": "VersionUpdate"
+            }
+        }
+    }
+}

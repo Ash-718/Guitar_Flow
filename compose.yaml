@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./spring-backend
+    ports:
+      - "127.0.0.1:8030:8030"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://host.docker.internal:27017}
+      MONGODB_DB_NAME: ${MONGODB_DB_NAME:-guitarflow}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+      FIREBASE_SERVICE_ACCOUNT_PATH: ${FIREBASE_SERVICE_ACCOUNT_PATH:-}
+      SEED_CATALOG: ${SEED_CATALOG:-false}
