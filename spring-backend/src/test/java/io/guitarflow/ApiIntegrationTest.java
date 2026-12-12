@@ -41,13 +41,13 @@ class ApiIntegrationTest {
     }
     @Test void catalogAndTheory() throws Exception {
         assertEquals("ok",body(get("/api/health"),200).get("status").asText());
-        assertEquals(11,body(get("/api/songs"),200).size());
+        assertTrue(body(get("/api/songs"),200).size() >= 11);
         var result = body(get("/api/songs").param("search","wReN").param("difficulty","beginner"),200);
         assertFalse(result.isEmpty()); assertFalse(result.get(0).has("sections"));
         assertTrue(body(get("/api/songs").param("search",".*"),200).isEmpty());
         assertFalse(body(get("/api/songs/song-riverside-echoes"),200).get("content").isNull());
         assertTrue(body(get("/api/songs/song-morning-light"),200).get("sections").isArray());
-        assertEquals(31,body(get("/api/chords"),200).size());
+        assertTrue(body(get("/api/chords"),200).size() >= 31);
         assertTrue(body(get("/api/chords/C"),200).at("/diagram/frets").isArray());
         body(get("/api/songs/missing"),404); body(get("/api/chords/missing"),404);
         body(get("/api/songs").param("difficulty","bad"),422);

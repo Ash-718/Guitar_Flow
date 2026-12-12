@@ -16,9 +16,9 @@ import org.springframework.web.cors.*;
 @Configuration
 @SecurityScheme(name="firebaseBearer",type=SecuritySchemeType.HTTP,scheme="bearer",bearerFormat="Firebase ID token")
 public class SecurityConfig {
-    @Bean CorsConfigurationSource corsConfigurationSource(@Value("${app.origins}") String origins) {
+    @Bean CorsConfigurationSource corsConfigurationSource(@Value("${app.origins}") String allowedOrigins) {
         var config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.stream(origins.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList());
+        config.setAllowedOrigins(Arrays.stream(allowedOrigins.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList());
         config.setAllowedHeaders(List.of("*"));
         config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS","HEAD","PATCH"));
         config.setAllowCredentials(true);

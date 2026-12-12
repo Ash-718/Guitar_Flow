@@ -6,9 +6,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    mongodb_uri: str = "mongodb://localhost:27017"
+    mongodb_uri: str = ""
     mongodb_db_name: str = "guitarflow"
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = ""
     firebase_service_account_path: str = ""
     firebase_project_id: str = ""
     auth_dev_bypass: bool = False

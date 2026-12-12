@@ -13,7 +13,7 @@ import static io.guitarflow.repository.GuitarRepository.*;
 
 @Configuration
 public class DatabaseSetup {
-    @Bean ApplicationRunner indexes(MongoTemplate mongo, ObjectMapper mapper, @Value("${SEED_CATALOG:false}") boolean seed) {
+    @Bean ApplicationRunner indexes(MongoTemplate mongo, ObjectMapper mapper, @Value("${app.catalog-seed:false}") boolean seed) {
         return args -> {
             mongo.getCollection(USERS).createIndex(Indexes.ascending("firebase_uid"),new IndexOptions().unique(true));
             mongo.getCollection(VERSIONS).createIndex(Indexes.ascending("user_id","song_id"));

@@ -8,6 +8,6 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /build/target/guitarflow-api-1.0.0.jar application.jar
 ENV BIND_ADDRESS=0.0.0.0
-EXPOSE 8030
+EXPOSE 8080
 USER 10001:10001
 ENTRYPOINT ["java", "-jar", "application.jar"]
