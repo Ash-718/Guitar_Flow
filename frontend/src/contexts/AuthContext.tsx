@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // for this firebase_uid.
       if (user) {
         syncUser(user.displayName ?? '', user.email ?? '').catch(() => {})
-        if (import.meta.env.VITE_USE_AUTH_EMULATOR === 'true' && user.email === 'demo@guitarflow.local') {
+        if (import.meta.env.VITE_USE_AUTH_EMULATOR === 'true' && import.meta.env.VITE_SEED_DEMO_FAVOURITES === 'true') {
           seedDemoFavourites(user.uid)
         }
       }
