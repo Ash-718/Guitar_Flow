@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
  * `speed` is in pixels/second. Progress is tracked via the container's own
  * scroll events, so it stays accurate whether the scroll came from this
  * hook's own rAF loop or the user dragging/swiping the content manually. */
-export function useAutoScroll(containerRef: RefObject<HTMLElement | null>, speed: number, isPlaying: boolean) {
+export function useAutoScroll(containerRef: RefObject<HTMLElement | null>, speed: number, isPlaying: boolean, ready = true) {
   const [progress, setProgress] = useState(0)
   const rafRef = useRef<number | null>(null)
   const lastTimeRef = useRef<number | null>(null)
@@ -18,17 +18,20 @@ export function useAutoScroll(containerRef: RefObject<HTMLElement | null>, speed
 
   useEffect(() => {
     const el = containerRef.current
-    if (!el) return
+    if (!ready || !el) return
     el.addEventListener('scroll', recomputeProgress, { passive: true })
     recomputeProgress()
     return () => el.removeEventListener('scroll', recomputeProgress)
-  }, [containerRef, recomputeProgress])
+  }, [containerRef, recomputeProgress, ready])
 
   useEffect(() => {
-    if (!isPlaying) {
+    if (!isPlaying || !ready) {
       lastTimeRef.current = null
       return
     }
+
+    let position = containerRef.current?.scrollTop ?? 0
+    let lastWritten = position
 
     function tick(time: number) {
       const el = containerRef.current
@@ -36,7 +39,10 @@ export function useAutoScroll(containerRef: RefObject<HTMLElement | null>, speed
         const dt = (time - lastTimeRef.current) / 1000
         const max = el.scrollHeight - el.clientHeight
         if (max > 0) {
-          el.scrollTop = Math.min(max, el.scrollTop + speed * dt)
+          if (el.scrollTop !== lastWritten) position = el.scrollTop
+          position = Math.min(max, position + speed * dt)
+          el.scrollTop = position
+          lastWritten = el.scrollTop
         }
       }
       lastTimeRef.current = time
@@ -48,7 +54,7 @@ export function useAutoScroll(containerRef: RefObject<HTMLElement | null>, speed
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
       lastTimeRef.current = null
     }
-  }, [isPlaying, speed, containerRef])
+  }, [isPlaying, speed, containerRef, ready])
 
   const restart = useCallback(() => {
     const el = containerRef.current

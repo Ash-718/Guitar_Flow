@@ -10,7 +10,7 @@ interface Props {
 export function ChordLyricLine({ lyrics, chords, onChordClick }: Props) {
   return (
     <div className="chordsheet leading-tight">
-      <div className="whitespace-pre text-[0.95em] font-bold" style={{ color: 'var(--accent)' }}>
+      <div className="whitespace-pre min-h-[1.15em] font-bold" style={{ color: 'var(--accent)' }}>
         {onChordClick ? (
           <ClickableChordRow chords={chords} onChordClick={onChordClick} />
         ) : (

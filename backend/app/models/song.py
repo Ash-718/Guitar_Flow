@@ -29,8 +29,11 @@ class Song(BaseModel):
     capo: int = Field(default=0, ge=0, le=11)
     difficulty: Difficulty
     tags: list[str] = Field(default_factory=list)
-    strumming_pattern: StrummingPattern
-    sections: list[Section]
+    strumming_pattern: StrummingPattern = Field(
+        default_factory=lambda: StrummingPattern(pattern="D D U U D U", bpm=90)
+    )
+    sections: list[Section] = Field(default_factory=list)
+    content: str | None = Field(default=None, description="Bracket chord syntax content e.g. [Am]lyrics")
     source: str = Field(default="platform", description="'platform' demo content or 'user_uploaded'")
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

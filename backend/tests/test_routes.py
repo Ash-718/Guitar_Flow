@@ -8,10 +8,10 @@ from tests.conftest import OTHER_USER_ID, TEST_USER_ID
 # Songs
 # ---------------------------------------------------------------------------
 
-async def test_list_songs_returns_all_demo_songs(client):
+async def test_list_songs_returns_all_demo_songs(client, db):
     resp = await client.get("/api/songs")
     assert resp.status_code == 200
-    assert len(resp.json()) == 10
+    assert {song["id"] for song in resp.json()} == {song["_id"] async for song in db.songs.find({})}
 
 
 async def test_search_is_case_insensitive_partial_match(client):

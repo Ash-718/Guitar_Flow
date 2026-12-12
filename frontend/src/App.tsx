@@ -1,35 +1,35 @@
+import { lazy, Suspense } from 'react'
+import { CardSkeletons } from './components/catalog/CatalogStates'
 import { Route, Routes } from 'react-router-dom'
-import { Header } from './components/layout/Header'
-import { Home } from './pages/Home'
-import { Login } from './pages/Login'
-import { PlayMode } from './pages/PlayMode'
-import { SavedSongs } from './pages/SavedSongs'
-import { Signup } from './pages/Signup'
-import { SongView } from './pages/SongView'
+import { Dashboard } from './components/layout/Dashboard'
+import { Home, PersonalSongs } from './pages/Home'
 
-function App() {
+const SongView = lazy(() => import('./pages/SongView').then((module) => ({ default: module.SongView })))
+const PlayMode = lazy(() => import('./pages/PlayMode').then((module) => ({ default: module.PlayMode })))
+const ChordLibrary = lazy(() => import('./pages/ChordLibrary').then((module) => ({ default: module.ChordLibrary })))
+const SavedSongs = lazy(() => import('./pages/SavedSongs').then((module) => ({ default: module.SavedSongs })))
+const EditedSongs = lazy(() => import('./pages/EditedSongs').then((module) => ({ default: module.EditedSongs })))
+const Login = lazy(() => import('./pages/Login').then((module) => ({ default: module.Login })))
+const Signup = lazy(() => import('./pages/Signup').then((module) => ({ default: module.Signup })))
+
+export default function App() {
   return (
-    <Routes>
-      <Route path="/songs/:id/play" element={<PlayMode />} />
-      <Route
-        path="*"
-        element={
-          <div className="flex min-h-full flex-col">
-            <Header />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/songs/:id" element={<SongView />} />
-                <Route path="/saved" element={<SavedSongs />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signup />} />
-              </Routes>
-            </main>
-          </div>
-        }
-      />
-    </Routes>
+    <Suspense fallback={<div className="page-content"><CardSkeletons /></div>}>
+      <Routes>
+        <Route path="/songs/:id/play" element={<PlayMode />} />
+        <Route element={<Dashboard />}>
+          <Route index element={<Home />} />
+          <Route path="/library" element={<Home key="library" library />} />
+          <Route path="/favourites" element={<PersonalSongs key="favourites" favourites />} />
+          <Route path="/recent" element={<PersonalSongs key="recent" />} />
+          <Route path="/chords" element={<ChordLibrary />} />
+          <Route path="/songs/:id" element={<SongView />} />
+          <Route path="/saved" element={<SavedSongs />} />
+          <Route path="/edited" element={<EditedSongs />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }
-
-export default App

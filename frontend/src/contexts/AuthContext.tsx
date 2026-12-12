@@ -9,6 +9,7 @@ import {
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { auth, firebaseConfigured } from '../services/firebase'
 import { syncUser } from '../services/userService'
+import { seedDemoFavourites } from '../utils/favourites'
 
 interface AuthContextValue {
   currentUser: FirebaseUser | null
@@ -44,6 +45,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // for this firebase_uid.
       if (user) {
         syncUser(user.displayName ?? '', user.email ?? '').catch(() => {})
+        if (import.meta.env.VITE_USE_AUTH_EMULATOR === 'true' && user.email === 'demo@guitarflow.local') {
+          seedDemoFavourites(user.uid)
+        }
       }
     })
     return unsubscribe

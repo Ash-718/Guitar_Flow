@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Song } from '../types/song'
+import { applyChordOverrides, overrideKey } from './applyChordOverrides'
 import { flattenChordStrings, getChordOccurrences, reconstructWithChords } from './flattenChords'
 
 function makeSong(): Song {
@@ -66,4 +67,16 @@ describe('getChordOccurrences', () => {
       { sectionIndex: 1, lineIndex: 0, chordIndex: 0, chord: 'D' },
     ])
   })
+})
+
+it('changes bracket chords without disturbing headers, line endings, lyrics, or equal chord names', () => {
+  const song: Song = { ...makeSong(), sections: [], content: '[Verse]\r\n[Am]Open [Am]sky\r\n\r\n[Chorus]\r\nSing [C]' }
+  const overrides = new Map([[overrideKey(0, 1, 1), 'Em']])
+  const custom = applyChordOverrides(song, overrides)
+
+  expect(flattenChordStrings(custom)).toEqual(['Am', 'Em', 'C'])
+  expect(getChordOccurrences(custom)[2]).toEqual({ sectionIndex: 0, lineIndex: 4, chordIndex: 0, chord: 'C' })
+  expect(reconstructWithChords(custom, ['Bm', 'F#m', 'D']).content).toBe(
+    '[Verse]\r\n[Bm]Open [F#m]sky\r\n\r\n[Chorus]\r\nSing [D]',
+  )
 })

@@ -6,17 +6,23 @@ interface Props {
   currentChord: string
   onSelect: (chord: string) => void
   onClose: () => void
+  validateChord?: (chord: string) => boolean
 }
 
-export function ChordEditor({ currentChord, onSelect, onClose }: Props) {
+export function ChordEditor({ currentChord, onSelect, onClose, validateChord }: Props) {
   const root = getChordRoot(currentChord)
   const suffixes = ['', 'm', '7', 'maj7', 'add9']
   const quickOptions = suffixes.map((suffix) => `${root}${suffix}`)
 
   const [customValue, setCustomValue] = useState('')
   const [showCustom, setShowCustom] = useState(false)
+  const [error, setError] = useState('')
 
   function choose(chord: string) {
+    if (validateChord && !validateChord(chord)) {
+      setError('Enter a chord symbol such as Csus2, Bb, or F#dim.')
+      return
+    }
     onSelect(chord)
     onClose()
   }
@@ -61,9 +67,10 @@ export function ChordEditor({ currentChord, onSelect, onClose }: Props) {
             autoFocus
             type="text"
             value={customValue}
-            onChange={(e) => setCustomValue(e.target.value)}
+            aria-label="Custom chord"
+            onChange={(e) => { setCustomValue(e.target.value); setError('') }}
             placeholder="e.g. Csus2, Bb, F#dim"
-            className="flex-1 rounded-md border px-3 py-2"
+            className="min-w-0 flex-1 rounded-md border px-3 py-2"
             style={{ borderColor: 'var(--border)', background: 'var(--surface)', color: 'var(--text)' }}
           />
           <button
@@ -75,6 +82,7 @@ export function ChordEditor({ currentChord, onSelect, onClose }: Props) {
           </button>
         </form>
       )}
+      {error && <p className="workspace-error mt-2" role="alert">{error}</p>}
     </Modal>
   )
 }

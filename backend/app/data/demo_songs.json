@@ -1,5 +1,26 @@
 [
   {
+    "_id": "song-riverside-echoes",
+    "title": "Riverside Echoes",
+    "artist": "The Wandering Strings",
+    "key": "Am",
+    "bpm": 85,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "folk",
+      "acoustic",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 85
+    },
+    "content": "[Verse 1]\n[Am]Walk down by the [C]river side\n[G]Watch the water [F]flowing by\n[Am]Whispers in the [C]evening breeze\n[G]Rustling through the [F]willow trees\n\n[Chorus]\n[C]Take me back to [G]where we started\n[Am]Before the summer sun had [F]parted\n[C]Sing the song we [G]used to know\n[F]Where the river [G]waters [Am]flow\n\n[Verse 2]\n[Am]Footsteps fade in the [C]morning dawn\n[G]Shadows stretch a[F]cross the lawn\n[Am]Hold the memories [C]in your hand\n[G]Like golden grain of [F]river sand",
+    "sections": [],
+    "source": "platform"
+  },
+  {
     "_id": "song-morning-light",
     "title": "Morning Light",
     "artist": "Wren & Sable",

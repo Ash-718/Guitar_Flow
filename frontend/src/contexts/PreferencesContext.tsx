@@ -18,7 +18,7 @@ const PreferencesContext = createContext<PreferencesContextValue | undefined>(un
 function readInitialDarkMode(): boolean {
   const stored = localStorage.getItem(DARK_MODE_KEY)
   if (stored !== null) return stored === 'true'
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true
+  return true
 }
 
 function readInitialScrollSpeed(): number {
