@@ -340,6 +340,7 @@ export function SongView() {
             <span>Key <strong>{displayedSong.key}</strong></span>
             <span><strong>{song.bpm}</strong> BPM</span>
             <span className={`difficulty-tag ${song.difficulty}`}><i />{song.difficulty}</span>
+            {song.tags.includes('demo') && <span className="demo-arrangement-tag">Demo arrangement</span>}
           </div>
         </div>
         <button type="button" className="icon-button workspace-heart" aria-label={favourite ? 'Remove from favourites' : 'Add to favourites'}

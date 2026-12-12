@@ -10,7 +10,8 @@
     "tags": [
       "folk",
       "acoustic",
-      "beginner"
+      "beginner",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D U U D U",
@@ -31,7 +32,8 @@
     "tags": [
       "pop",
       "folk",
-      "beginner"
+      "beginner",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D U U D U",
@@ -296,7 +298,8 @@
     "tags": [
       "folk",
       "rock",
-      "intermediate"
+      "intermediate",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D DU UDU",
@@ -692,7 +695,8 @@
     "tags": [
       "folk",
       "minor",
-      "beginner"
+      "beginner",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D DU D DU",
@@ -996,7 +1000,8 @@
     "difficulty": "advanced",
     "tags": [
       "rock",
-      "advanced"
+      "advanced",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D DU D DU",
@@ -1285,7 +1290,8 @@
     "tags": [
       "folk",
       "pop",
-      "intermediate"
+      "intermediate",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D DU UDU",
@@ -1630,7 +1636,8 @@
     "tags": [
       "rock",
       "pop",
-      "intermediate"
+      "intermediate",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D U U D U",
@@ -1943,7 +1950,8 @@
     "tags": [
       "blues",
       "rock",
-      "advanced"
+      "advanced",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D DU D DU",
@@ -2292,7 +2300,8 @@
     "tags": [
       "folk",
       "capo",
-      "intermediate"
+      "intermediate",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D U U D U",
@@ -2614,7 +2623,8 @@
       "folk",
       "ballad",
       "intermediate",
-      "long"
+      "long",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D U U D U",
@@ -3191,7 +3201,8 @@
     "tags": [
       "folk",
       "minor",
-      "advanced"
+      "advanced",
+      "demo"
     ],
     "strumming_pattern": {
       "pattern": "D D DU D DU",

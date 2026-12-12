@@ -1,80 +1,134 @@
 # GuitarFlow
 
-GuitarFlow is a guitar practice and performance app. Search by song or artist, explore chord fingerings, change a song’s key or capo, customize an arrangement and play along with hands-free scrolling.
+GuitarFlow is a web app for guitar practice. Browse chord charts, inspect chord shapes, change key and capo, save a personal arrangement, and use performance mode with metronome and auto-scroll.
 
-## Architecture
+## Prototype notice
 
-The React 19 and TypeScript client runs on Vite. Tailwind CSS, Framer Motion, Lucide React, Space Grotesk and Inter provide its interface. The browser handles the metronome, chord sheet alignment, auto-scroll, full-screen playback, local favourites and practice history.
+This is a prototype, not a production-verified music catalog. Catalog entries are marked **Demo arrangement**. The chord-only demo sheets do not include lyrics and their progressions may be simplified or inaccurate. Do not treat them as official transcriptions. The app does not bundle copyrighted lyrics.
 
-The Java 21 Spring Boot API verifies Firebase ID tokens, queries MongoDB, transposes and simplifies chords, and stores arrangements as deltas against the original song. The client sends Firebase ID tokens in the Authorization bearer header. Each arrangement belongs to the token’s Firebase UID.
+## Stack
 
-| Directory | Responsibility |
-|---|---|
-| frontend | React client and Vitest suite |
-| spring-backend | Maven project, Java sources, JUnit 5 tests and Dockerfile |
-| spring-backend/src/main/java/io/guitarflow | MVC controllers, DTOs, domain models, services, MongoDB repository, configuration, security and exception handling |
-| spring-backend/src/main/resources/catalog | Demo catalog for optional non-destructive seeding |
-| backend | Retained FastAPI reference implementation and its tests |
-| docs | Original HTTP contract, OpenAPI snapshot and migration report |
+- Vite, React, and TypeScript frontend
+- Java 21 and Spring Boot API in `spring-backend`
+- MongoDB for songs, chord shapes, users, and saved arrangements
+- Firebase Authentication for user accounts
+- `backend` retains the former FastAPI service for reference; deployments should use the Spring Boot API
 
-## Run locally
+## Local setup
 
-Install a JDK 21, Node.js 22 and a running MongoDB instance. Set JAVA_HOME to the JDK. Maven Wrapper is included. Run these commands in separate terminals, starting from the repository root.
+You need Node.js 22, JDK 21, and MongoDB. The API reads process environment variables; Spring Boot does not automatically load `.env` files.
+
+### Start the API
+
+Start MongoDB locally, or set `MONGODB_URI` to an Atlas connection string. Copy and edit the backend example:
 
 ```sh
 cd spring-backend
-./mvnw clean verify
-java -jar target/guitarflow-api-1.0.0.jar
+cp .env.example .env
 ```
+
+Set `MONGODB_URI`, `CORS_ALLOWED_ORIGINS=http://localhost:5173`, and the Firebase settings. To load the demo catalog into an empty local database, set `SEED_CATALOG=true` for that run. Dev auth remains off unless you explicitly set `AUTH_DEV_BYPASS=true`; use that only on a private local instance.
+
+Load the values into your shell, then start the API:
+
+```sh
+set -a
+source .env
+set +a
+./mvnw spring-boot:run
+```
+
+The API uses `PORT` (default `8080`) and exposes health at `/api/health`, Swagger UI at `/docs`, and OpenAPI at `/openapi.json`.
+
+### Start the frontend
+
+In another terminal:
 
 ```sh
 cd frontend
+cp .env.example .env
 npm ci
-# Create frontend/.env from .env.example on a fresh checkout.
-npm run dev -- --port 5173
+npm run dev
 ```
 
-Open [GuitarFlow](http://localhost:5173/). The API serves [Swagger UI](http://localhost:8030/docs), the [OpenAPI document](http://localhost:8030/openapi.json) and a [liveness endpoint](http://localhost:8030/api/health). Use GET /api/songs to check the database connection. Set VITE_API_BASE_URL to http://localhost:8030/api in frontend/.env.
+Set the Firebase Web App fields in `frontend/.env`. For local emulator auth, start Firebase Auth Emulator, set `VITE_USE_AUTH_EMULATOR=true` and `VITE_FIREBASE_AUTH_EMULATOR_URL=http://127.0.0.1:9099`, and set `FIREBASE_PROJECT_ID` plus `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099` for the API. Keep the emulator variables unset for real Firebase token verification.
 
-### Server environment
+### Environment variables
 
-Provide settings as process environment variables. The Java service does not load the Python backend’s .env file.
+#### Spring Boot API
 
-| Variable | Default or use |
+| Variable | Purpose |
 |---|---|
-| PORT, BIND_ADDRESS | 8030 and 127.0.0.1 |
-| MONGODB_URI, MONGODB_DB_NAME | mongodb://localhost:27017 and guitarflow. Supply credentials through your deployment secret store if needed. |
-| CORS_ORIGINS | http://localhost:5173. Supply a comma-separated list of exact browser origins. |
-| FIREBASE_PROJECT_ID | Firebase project accepted by the server |
-| FIREBASE_SERVICE_ACCOUNT_PATH | Optional filesystem path to a privately mounted service account JSON. Otherwise the SDK uses Google Application Default Credentials. |
-| FIREBASE_AUTH_EMULATOR_HOST | Local development only. Use 127.0.0.1:9099 with the Firebase Auth emulator. Leave unset when verifying production tokens. |
-| AUTH_DEV_BYPASS | false. Set true only for isolated local development to use the legacy dev-user identity. |
-| SEED_CATALOG | false. Set true to insert missing demo songs and chord shapes by string ID. Existing documents are preserved. |
+| `PORT` | HTTP port; defaults to `8080`. Render supplies its own value. |
+| `BIND_ADDRESS` | Bind address; Docker sets `0.0.0.0`. |
+| `MONGODB_URI` | MongoDB connection URI. Required. |
+| `MONGODB_DB_NAME` | Database name; defaults to `guitarflow`. |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated exact frontend origins. Required. |
+| `FIREBASE_PROJECT_ID` | Firebase project used to verify ID tokens. |
+| `FIREBASE_SERVICE_ACCOUNT_PATH` | Path to a private Firebase Admin service-account file. |
+| `FIREBASE_AUTH_EMULATOR_HOST` | Local development only, for example `127.0.0.1:9099`; leave unset in production. |
+| `AUTH_DEV_BYPASS` | Defaults to `false`; only explicitly set `true` on isolated local development. |
+| `SEED_CATALOG` | Defaults to `false`; set `true` only when intentionally inserting missing demo catalog rows. |
 
-### Firebase
+#### Vite frontend
 
-For real accounts, enable email/password authentication in Firebase and supply the web project settings in frontend/.env. The server’s Firebase project must match the frontend project. Keep service account credentials outside the repository and frontend bundle.
+| Variable | Purpose |
+|---|---|
+| `VITE_API_BASE_URL` | API base URL, including `/api`. |
+| `VITE_FIREBASE_API_KEY` | Firebase Web App API key. This public client setting is bundled into the browser build. |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Web App auth domain. |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project ID. |
+| `VITE_FIREBASE_APP_ID` | Firebase Web App ID. |
+| `VITE_USE_AUTH_EMULATOR` | Set `true` only for local emulator development. |
+| `VITE_FIREBASE_AUTH_EMULATOR_URL` | Emulator address; required when emulator mode is enabled. |
+| `VITE_FEEDBACK_URL` | Feedback destination shown in the app footer. |
+| `VITE_SEED_DEMO_FAVOURITES` | Optional local emulator demo behavior; keep `false` for production. |
 
-For local accounts, start the Firebase Auth emulator against project demo-project on port 9099. Set FIREBASE_PROJECT_ID=demo-project and FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 for Java and VITE_USE_AUTH_EMULATOR=true for Vite. The existing client uses demo-project when real web configuration is absent. Use Firebase CLI import/export options to retain emulator accounts across restarts.
+All `VITE_*` variables are public frontend build settings, not server secrets. Never put Firebase Admin credentials in the frontend.
 
-### MongoDB compatibility
+## Public deployment
 
-The service opens the existing songs, chord_library, users and user_song_versions collections. It retains string document IDs, Firebase ownership fields, BSON timestamps, nested preferences and chord overrides. It ensures the existing title/artist text index, unique Firebase UID index and compound user/song index at startup. Startup requires index permissions. No export, import or collection rename is necessary.
+The repository includes `frontend/vercel.json` for Vite SPA route refreshes and `render.yaml` for the Docker-based Spring API. Configure service secrets in the hosting dashboards, not in Git.
 
-### Docker
+### MongoDB Atlas
 
-From the repository root run `docker compose up --build api` with port 8030 available and an existing MongoDB reachable from Docker. Compose defaults to host.docker.internal:27017 and publishes the API on localhost. Override MONGODB_URI for a private database network or Atlas. Run the frontend with the command above.
+1. Create an Atlas free-tier cluster and a database user.
+2. Add the API host to the Atlas network access list.
+3. Copy the application connection string and replace its username, password, and database as needed.
 
-For containerized Firebase credentials, mount the service account file read-only using a local Compose override or your deployment secret mechanism. Set FIREBASE_SERVICE_ACCOUNT_PATH to the path **inside the container** readable by UID 10001. The image runs as a non-root user.
+### Render API
 
-## Tests
+1. Create a Render Blueprint from this repository and the `deploy-prep` branch, or create a Docker Web Service manually.
+2. The API service uses `spring-backend/Dockerfile`; set health check path to `/api/health`.
+3. Set `MONGODB_URI`, `CORS_ALLOWED_ORIGINS`, `FIREBASE_PROJECT_ID`, and `FIREBASE_SERVICE_ACCOUNT_PATH`. Upload the Firebase Admin JSON as a Render secret file and set its mounted path, such as `/etc/secrets/firebase-service-account.json`.
+4. Keep `AUTH_DEV_BYPASS=false`, `SEED_CATALOG=false`, and `FIREBASE_AUTH_EMULATOR_HOST` unset. Render provides `PORT`; the API binds to `0.0.0.0`.
 
-- Run `./mvnw verify` from spring-backend. The HTTP integration suite uses real MongoDB and an isolated randomly named database, which it drops after the tests. The configured MongoDB user must be able to create and drop that test database. The suite substitutes a Mockito token verifier for deterministic ownership tests.
-- Run `npm test` and `npm run build` from frontend.
-- To run the reference suite, install backend/requirements-dev.txt in a Python virtual environment and run `python -m pytest` from backend.
+### Vercel frontend
 
-## API and rollback
+1. Import this repository as a Vercel project and set the project root to `frontend`.
+2. Use build command `npm run build` and output directory `dist` (also defined in `frontend/vercel.json`).
+3. Set `VITE_API_BASE_URL` to `https://<your-render-service>.onrender.com/api` and set the four Firebase Web App variables plus `VITE_USE_AUTH_EMULATOR=false`.
+4. Set `VITE_FEEDBACK_URL` to the repository’s issue or discussion page.
+5. Add the deployed Vercel domain to Firebase Authentication’s authorized domains.
+6. Set Render’s `CORS_ALLOWED_ORIGINS` to the exact Vercel origin, for example `https://<your-project>.vercel.app` (no trailing slash).
 
-The [route inventory](docs/api-contract.md) and [original OpenAPI specification](docs/fastapi-openapi.json) record the pre-migration contract. The [migration report](docs/migration-report.md) lists verification results and known differences.
+To seed a fresh Atlas database with the demo catalog, explicitly set `SEED_CATALOG=true` for an initial API start, then return it to `false`. Seeding only inserts missing catalog IDs and preserves existing records.
 
-For a local rollback, stop the Java service, then run `python -m uvicorn app.main:app --host 127.0.0.1 --port 8030` from backend with its dependencies and original environment configured. Both implementations use the same database and frontend API URL.
+## Verification
+
+From the repository root:
+
+```sh
+cd frontend && npm ci && npm run build
+cd ../spring-backend && ./mvnw clean verify
+```
+
+The Spring integration tests use a real MongoDB instance and create/drop an isolated test database. The configured test database user must be allowed to create and drop databases.
+
+## Repository map
+
+- `frontend`: Vite client
+- `spring-backend`: deployment API and tests
+- `spring-backend/src/main/resources/catalog`: optional demo catalog seed data
+- `backend`: legacy FastAPI reference service
+- `docs`: API contract and migration notes

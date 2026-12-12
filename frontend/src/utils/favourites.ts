@@ -1,6 +1,6 @@
 import type { SongSummary } from '../types/song'
 
-export type SongCardData = Pick<SongSummary, 'id' | 'title' | 'artist' | 'key' | 'difficulty'>
+export type SongCardData = Pick<SongSummary, 'id' | 'title' | 'artist' | 'key' | 'difficulty'> & { tags?: string[] }
 const key = 'guitarflow:favourites'
 
 function storageKey(uid?: string | null) {
@@ -30,11 +30,11 @@ export function toggleFavourite(song: SongCardData, uid?: string | null): SongCa
 }
 
 const demoFavourites: SongCardData[] = [
-  { id: 'song-ilahi', title: 'Ilahi', artist: 'Arijit Singh · Pritam', key: 'A', difficulty: 'beginner' },
-  { id: 'song-channa-mereya', title: 'Channa Mereya', artist: 'Arijit Singh', key: 'C', difficulty: 'intermediate' },
-  { id: 'song-let-it-be', title: 'Let It Be', artist: 'The Beatles', key: 'C', difficulty: 'beginner' },
-  { id: 'song-stand-by-me', title: 'Stand by Me', artist: 'Ben E. King', key: 'A', difficulty: 'beginner' },
-  { id: 'song-kabira', title: 'Kabira', artist: 'Pritam · Tochi Raina & Rekha Bhardwaj', key: 'D', difficulty: 'intermediate' },
+  { id: 'song-ilahi', title: 'Ilahi', artist: 'Arijit Singh · Pritam', key: 'A', difficulty: 'beginner', tags: ['demo'] },
+  { id: 'song-channa-mereya', title: 'Channa Mereya', artist: 'Arijit Singh', key: 'C', difficulty: 'intermediate', tags: ['demo'] },
+  { id: 'song-let-it-be', title: 'Let It Be', artist: 'The Beatles', key: 'C', difficulty: 'beginner', tags: ['demo'] },
+  { id: 'song-stand-by-me', title: 'Stand by Me', artist: 'Ben E. King', key: 'A', difficulty: 'beginner', tags: ['demo'] },
+  { id: 'song-kabira', title: 'Kabira', artist: 'Pritam · Tochi Raina & Rekha Bhardwaj', key: 'D', difficulty: 'intermediate', tags: ['demo'] },
 ]
 
 export function seedDemoFavourites(uid: string): void {

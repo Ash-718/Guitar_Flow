@@ -30,6 +30,7 @@ export function SongCard({ song, favourite, onFavourite, edited = false }: {
         <div className="song-card-meta">
           <span className="key-tag">{song.key}</span>
           <span className={`difficulty-tag ${song.difficulty}`}><i />{song.difficulty}</span>
+          {song.tags?.includes('demo') && <span className="demo-arrangement-tag">Demo arrangement</span>}
           {edited && <span className="edited-song-tag" title="You have a saved version of this song"><PencilLine size={11} /> My version</span>}
         </div>
       </div>

@@ -60,6 +60,10 @@ export function Dashboard() {
       <div className="dashboard-main">
         <Header onMenu={() => setMenuOpen(true)} />
         <main id="main-content" tabIndex={-1}><Outlet /></main>
+        <footer className="app-footer">
+          <span>GuitarFlow prototype</span>
+          <a href={import.meta.env.VITE_FEEDBACK_URL || '#feedback'} target={import.meta.env.VITE_FEEDBACK_URL ? '_blank' : undefined} rel="noreferrer">Send feedback</a>
+        </footer>
       </div>
     </div>
   )
