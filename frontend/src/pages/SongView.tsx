@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, Bookmark, Check, ChevronsDown, Headphones, Heart, Maximize, Pause, Pencil, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { isAxiosError } from 'axios'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ChordDiagramPopup } from '../components/chords/ChordDiagramPopup'
 import { ChordEditor } from '../components/chords/ChordEditor'
 import { SimplifyPreview, type SimplifyDiffEntry } from '../components/chords/SimplifyPreview'
-import { Metronome } from '../components/metronome/Metronome'
 import { CapoControl } from '../components/song/CapoControl'
-import { SectionBlock } from '../components/song/SectionBlock'
-import { StrummingPatternView } from '../components/song/StrummingPatternView'
 import { TransposeControl } from '../components/song/TransposeControl'
 import { Button } from '../components/ui/Button'
+import { CardSkeletons, CatalogState } from '../components/catalog/CatalogStates'
+import { songArtwork } from '../utils/songArtwork'
+import { SongSheet } from '../components/song/SongSheet'
+import { WorkspaceChords } from '../components/song/WorkspaceChords'
+import { usePreferences } from '../contexts/PreferencesContext'
+import { useAutoScroll } from '../hooks/useAutoScroll'
+import { getFavourites, toggleFavourite } from '../utils/favourites'
 import { useAuth } from '../contexts/AuthContext'
 import { listChords } from '../services/chordService'
 import { getSong } from '../services/songService'
@@ -24,6 +31,7 @@ import {
 } from '../utils/applyChordOverrides'
 import { flattenChordStrings, getChordOccurrences, reconstructWithChords } from '../utils/flattenChords'
 import { recordRecentlyViewed } from '../utils/recentlyViewed'
+import { isChord } from '../utils/bracketParser'
 import { getDistinctChords } from '../utils/songChords'
 
 type Tab = 'original' | 'mine'
@@ -45,7 +53,17 @@ type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 export function SongView() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const requestedVersion = params.get('version')
+  const reducedMotion = useReducedMotion()
+  const { scrollSpeed } = usePreferences()
+  const [attempt, setAttempt] = useState(0)
+  const [actionError, setActionError] = useState('')
+  const [autoScroll, setAutoScroll] = useState(false)
+  const sheetRef = useRef<HTMLDivElement>(null)
   const { currentUser } = useAuth()
+  const [favourites, setFavourites] = useState(() => getFavourites(currentUser?.uid))
+  useEffect(() => setFavourites(getFavourites(currentUser?.uid)), [currentUser?.uid])
   const [song, setSong] = useState<Song | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -75,12 +93,17 @@ export function SongView() {
 
   useEffect(() => {
     if (!id) return
+    let active = true
+    setAutoScroll(false)
+    setActionError('')
     setSong(null)
     setError(null)
     setTab('original')
     setEditMode(false)
     setChordOverrides(new Map())
     setShowTranspose(false)
+    setViewingDiagramFor(null)
+    setEditingTarget(null)
     setTransposeSemitones(0)
     setShapesSong(null)
     setTransposedKey(null)
@@ -90,12 +113,16 @@ export function SongView() {
     setShowMetronome(false)
     getSong(id)
       .then((s) => {
+        if (!active) return
         setSong(s)
         setCapoSetting(s.capo)
         recordRecentlyViewed({ id: s.id, title: s.title, artist: s.artist, key: s.key, difficulty: s.difficulty })
       })
-      .catch(() => setError('Song not found.'))
-  }, [id])
+      .catch((cause: unknown) => {
+        if (active) setError(isAxiosError(cause) && cause.response?.status === 404 ? 'Song not found' : 'Couldn’t load the song')
+      })
+    return () => { active = false }
+  }, [id, attempt])
 
   // Resume the guitarist's saved customization for this song, if any - MVP
   // scope is one "My Version" per user per song (matching the product spec's
@@ -105,17 +132,19 @@ export function SongView() {
     let cancelled = false
     listVersions(song.id).then((versions) => {
       if (cancelled || versions.length === 0) return
-      const existing = versions[0]
+      const existing = versions.find((version) => version.id === requestedVersion) ?? versions[0]
       setExistingVersionId(existing.id)
       setTransposeSemitones(existing.transpose_semitones)
       setCapoSetting(existing.capo_override ?? song.capo)
       setChordOverrides(overridesListToMap(existing.chord_overrides))
       setTab('mine')
+    }).catch(() => {
+      if (!cancelled) setActionError('Couldn’t load your saved arrangement.')
     })
     return () => {
       cancelled = true
     }
-  }, [song, currentUser])
+  }, [song, currentUser, requestedVersion])
 
   const myVersionBeforeTranspose = useMemo(
     () => (song ? applyChordOverrides(song, chordOverrides) : null),
@@ -143,7 +172,7 @@ export function SongView() {
     transposeChords(flat, totalShapeShift).then((newChords) => {
       if (cancelled) return
       setShapesSong(reconstructWithChords(myVersionBeforeTranspose, newChords))
-    })
+    }).catch(() => { if (!cancelled) setActionError('Couldn’t transpose the chord shapes.') })
     return () => {
       cancelled = true
     }
@@ -158,7 +187,7 @@ export function SongView() {
     let cancelled = false
     transposeChords([song.key], transposeSemitones).then(([newKey]) => {
       if (!cancelled) setTransposedKey(newKey)
-    })
+    }).catch(() => { if (!cancelled) setActionError('Couldn’t transpose the song key.') })
     return () => {
       cancelled = true
     }
@@ -169,6 +198,10 @@ export function SongView() {
     [shapesSong, transposedKey],
   )
   const displayedSong = tab === 'mine' ? myVersion : song
+  const { progress, restart } = useAutoScroll(sheetRef, scrollSpeed, autoScroll, Boolean(displayedSong))
+  useEffect(() => {
+    if (progress >= 1) setAutoScroll(false)
+  }, [progress])
 
   function handleEditClick() {
     setEditMode((prev) => !prev)
@@ -284,175 +317,88 @@ export function SongView() {
     }
   }
 
-  if (error) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <p style={{ color: 'var(--text-muted)' }}>{error}</p>
-        <Link to="/" className="mt-2 inline-block underline" style={{ color: 'var(--accent)' }}>
-          Back to search
-        </Link>
-      </div>
-    )
-  }
-
-  if (!song || !displayedSong) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center" style={{ color: 'var(--text-muted)' }}>
-        Loading song...
-      </div>
-    )
-  }
+  if (error) return <div className="page-content"><CatalogState title={error} retry={() => setAttempt((value) => value + 1)}>
+    <Link className="text-action" to="/library">Back to library</Link>
+  </CatalogState></div>
+  if (!song || !displayedSong) return <div className="page-content"><CardSkeletons /></div>
 
   const distinctChords = getDistinctChords(displayedSong)
   const hasEdits = chordOverrides.size > 0 || transposeSemitones !== 0 || capoSetting !== song.capo
+  const favourite = favourites.some((item) => item.id === song.id)
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8 sm:py-10">
-      <div className="flex flex-col gap-3">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text)' }}>
-            {song.title}
-          </h1>
-          <p className="text-lg" style={{ color: 'var(--text-muted)' }}>
-            {song.artist}
-          </p>
+    <motion.div className="page-content performance-workspace"
+      initial={reducedMotion ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <Link to="/library" className="text-action workspace-back"><ArrowLeft size={17} /> Song library</Link>
+      <header className="workspace-hero">
+        <img src={songArtwork(song)} alt="" />
+        <div className="workspace-title">
+          <span className="workspace-kicker"><Headphones size={15} /> SONG WORKSPACE</span>
+          <h1>{song.title}</h1>
+          <p>{song.artist}</p>
+          <div className="workspace-meta">
+            <span>Key <strong>{displayedSong.key}</strong></span>
+            <span><strong>{song.bpm}</strong> BPM</span>
+            <span className={`difficulty-tag ${song.difficulty}`}><i />{song.difficulty}</span>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm" style={{ color: 'var(--text-muted)' }}>
-          <span>
-            Key <strong style={{ color: 'var(--text)' }}>{displayedSong.key}</strong>
-          </span>
-          <span>
-            BPM <strong style={{ color: 'var(--text)' }}>{song.bpm}</strong>
-          </span>
-          <CapoControl
-            capo={tab === 'mine' ? capoSetting : song.capo}
-            onChange={(value) => {
-              setCapoSetting(value)
-              setTab('mine')
-            }}
-          />
-          <span className="capitalize">
-            Difficulty <strong style={{ color: 'var(--text)' }}>{song.difficulty}</strong>
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="primary"
-            onClick={() => navigate(`/songs/${song.id}/play`, { state: { song: displayedSong } })}
-          >
-            ▶ Play
-          </Button>
-          <Button variant={editMode ? 'primary' : 'secondary'} onClick={handleEditClick}>
-            {editMode ? 'Done editing' : 'Edit'}
-          </Button>
-          <Button variant={showTranspose ? 'primary' : 'secondary'} onClick={handleTransposeClick}>
-            Transpose
-          </Button>
-          <Button onClick={handleSimplifyClick}>Simplify</Button>
-          <Button
-            onClick={handleSaveClick}
-            disabled={!hasEdits || saveStatus === 'saving'}
-            title={!hasEdits ? 'Make an edit first' : !currentUser ? 'Log in to save your version' : undefined}
-          >
-            {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved ✓' : 'Save'}
-          </Button>
-        </div>
-
-        {saveStatus === 'error' && (
-          <p className="text-sm text-red-500">Couldn't save - try again.</p>
-        )}
-
-        {editMode ? (
-          <p className="text-sm" style={{ color: 'var(--accent)' }}>
-            Tap any chord below to change it.
-          </p>
-        ) : (
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-            Tap any chord to see how to play it.
-          </p>
-        )}
-
-        {showTranspose && myVersion && (
-          <TransposeControl
-            semitones={transposeSemitones}
-            displayKey={myVersion.key}
-            onChange={setTransposeSemitones}
-          />
-        )}
-      </div>
-
-      <div className="flex items-center gap-1 self-start rounded-lg border p-1" style={{ borderColor: 'var(--border)' }}>
-        <button
-          type="button"
-          onClick={() => setTab('original')}
-          className="rounded-md px-3 py-1.5 text-sm font-semibold"
-          style={{
-            background: tab === 'original' ? 'var(--surface-raised)' : 'transparent',
-            color: tab === 'original' ? 'var(--text)' : 'var(--text-muted)',
-          }}
-        >
-          Original
+        <button type="button" className="icon-button workspace-heart" aria-label={favourite ? 'Remove from favourites' : 'Add to favourites'}
+          aria-pressed={favourite} onClick={() => setFavourites(toggleFavourite(song, currentUser?.uid))}>
+          <Heart size={23} fill={favourite ? 'currentColor' : 'none'} />
         </button>
-        <button
-          type="button"
-          onClick={() => setTab('mine')}
-          className="rounded-md px-3 py-1.5 text-sm font-semibold"
-          style={{
-            background: tab === 'mine' ? 'var(--surface-raised)' : 'transparent',
-            color: tab === 'mine' ? 'var(--text)' : 'var(--text-muted)',
-          }}
-        >
-          My Version{hasEdits ? ' •' : ''}
-        </button>
+      </header>
+
+      <div className="workspace-toolbar" aria-label="Arrangement controls">
+        <Button className="tool-button" variant="primary"
+          onClick={() => navigate(`/songs/${song.id}/play`, { state: { song: { ...displayedSong, capo: tab === 'mine' ? capoSetting : song.capo } } })}>
+          <Maximize size={16} /> Performance mode
+        </Button>
+        <Button className="tool-button" aria-pressed={autoScroll}
+          onClick={() => { if (progress >= 1) restart(); setAutoScroll(!autoScroll) }}>
+          {autoScroll ? <Pause size={16} /> : <ChevronsDown size={16} />}{autoScroll ? 'Pause scroll' : 'Auto-scroll'}
+        </Button>
+        <Button className="tool-button" aria-expanded={showTranspose} onClick={handleTransposeClick}>
+          <SlidersHorizontal size={16} /> Transpose
+        </Button>
+        <div className="capo-tool"><CapoControl capo={tab === 'mine' ? capoSetting : song.capo} onChange={(value) => { setCapoSetting(value); setTab('mine') }} /></div>
+        <Button className="tool-button" onClick={() => {
+          setActionError('')
+          void handleSimplifyClick().catch(() => setActionError('Couldn’t simplify the chords. Try again.'))
+        }}><Sparkles size={16} /> Simplify</Button>
+        <Button className="tool-button" variant={editMode && tab === 'mine' ? 'primary' : 'secondary'} aria-pressed={editMode && tab === 'mine'} onClick={handleEditClick}>
+          <Pencil size={16} />{editMode && tab === 'mine' ? 'Done editing' : 'Edit'}
+        </Button>
+        <Button className="tool-button" onClick={handleSaveClick} disabled={!hasEdits || saveStatus === 'saving'}
+          title={!hasEdits ? 'Make an edit first' : !currentUser ? 'Log in to save your version' : undefined}>
+          {saveStatus === 'saved' ? <Check size={16} /> : <Bookmark size={16} />}
+          {saveStatus === 'saving' ? 'Saving…' : saveStatus === 'saved' ? 'Saved' : 'Save'}
+        </Button>
       </div>
+      {showTranspose && myVersion && <TransposeControl semitones={transposeSemitones} displayKey={myVersion.key} onChange={setTransposeSemitones} />}
+      {(actionError || saveStatus === 'error') && <p role="alert" className="workspace-error">{actionError || 'Couldn’t save the arrangement. Try again.'}</p>}
 
-      <div className="flex flex-wrap gap-2">
-        {distinctChords.map((chord) => (
-          <button
-            key={chord}
-            type="button"
-            onClick={() => setViewingDiagramFor(chord)}
-            className="rounded-md border px-2.5 py-1 text-sm font-bold hover:brightness-95"
-            style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
-          >
-            {chord}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <StrummingPatternView pattern={song.strumming_pattern.pattern} bpm={song.strumming_pattern.bpm} />
-        <button
-          type="button"
-          onClick={() => setShowMetronome((prev) => !prev)}
-          className="text-sm font-semibold underline"
-          style={{ color: 'var(--accent)' }}
-        >
-          {showMetronome ? 'Hide metronome' : 'Metronome'}
-        </button>
-      </div>
-
-      {showMetronome && <Metronome initialBpm={song.bpm} />}
-
-      <div className="overflow-x-auto border-t pt-6" style={{ borderColor: 'var(--border)' }}>
-        <div className="flex w-max min-w-full flex-col gap-6">
-          {displayedSong.sections.map((section, i) => (
-            <SectionBlock
-              key={i}
-              section={section}
-              sectionIndex={i}
-              onChordClick={handleChordClick}
-            />
-          ))}
-        </div>
+      <div className="workspace-grid">
+        <section className="workspace-panel workspace-sheet">
+          <div className="sheet-header">
+            <div><h2>Chord sheet</h2><p>{editMode && tab === 'mine' ? 'Select a chord to edit it.' : 'Select a chord to see its fingering.'}</p></div>
+            <div className="version-switch" role="group" aria-label="Arrangement">
+              <button type="button" aria-pressed={tab === 'original'} onClick={() => setTab('original')}>Original</button>
+              <button type="button" aria-pressed={tab === 'mine'} onClick={() => setTab('mine')}>My Version</button>
+            </div>
+          </div>
+          <div className="sheet-scroll" ref={sheetRef} tabIndex={0} aria-label="Scrollable chord sheet">
+            <SongSheet song={displayedSong} onChordClick={handleChordClick} />
+          </div>
+        </section>
+        <WorkspaceChords song={song} chords={distinctChords} library={chordLibrary} onChordClick={setViewingDiagramFor}
+          showMetronome={showMetronome} toggleMetronome={() => setShowMetronome(!showMetronome)} />
       </div>
 
       {editingTarget && (
         <ChordEditor
           currentChord={editingTarget.currentChord}
-          onSelect={handleChordSelected}
+          validateChord={displayedSong.content ? isChord : undefined}
+          onSelect={(chord) => { void handleChordSelected(chord).catch(() => setActionError('Couldn’t change the chord. Try again.')) }}
           onClose={() => setEditingTarget(null)}
         />
       )}
@@ -472,6 +418,6 @@ export function SongView() {
           onClose={() => setViewingDiagramFor(null)}
         />
       )}
-    </div>
+    </motion.div>
   )
 }

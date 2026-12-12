@@ -5,7 +5,7 @@ export function StrummingPatternView({ pattern, bpm }: StrummingPattern) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="flex gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {tokens.map((token, i) => (
           <span
             key={i}

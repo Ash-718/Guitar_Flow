@@ -26,6 +26,7 @@ export interface Song {
   tags: string[]
   strumming_pattern: StrummingPattern
   sections: Section[]
+  content?: string
   source: 'platform' | 'user_uploaded'
   created_at: string
 }

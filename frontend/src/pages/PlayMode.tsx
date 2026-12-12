@@ -1,120 +1,111 @@
-import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, Gauge, Maximize, Minimize, Pause, Play, RotateCcw } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { CardSkeletons, CatalogState } from '../components/catalog/CatalogStates'
 import { ProgressBar } from '../components/playmode/ProgressBar'
 import { SpeedControl } from '../components/playmode/SpeedControl'
-import { SectionBlock } from '../components/song/SectionBlock'
+import { SongSheet } from '../components/song/SongSheet'
 import { usePreferences } from '../contexts/PreferencesContext'
 import { useAutoScroll } from '../hooks/useAutoScroll'
+import { useResource } from '../hooks/useResource'
 import { getSong } from '../services/songService'
 import type { Song } from '../types/song'
+import { recordRecentlyPlayed } from '../utils/recentlyViewed'
 
 export function PlayMode() {
   const { id } = useParams()
-  const navigate = useNavigate()
   const location = useLocation()
+  const navigate = useNavigate()
+  const back = id ? `/songs/${id}` : '/library'
+  const sessionSong = (location.state as { song?: Song } | null)?.song
+  const load = useCallback(() => sessionSong?.id === id && sessionSong
+    ? Promise.resolve(sessionSong)
+    : getSong(id ?? ''), [id, sessionSong])
+  const { data: song, error, retry } = useResource(load)
   const { scrollSpeed, setScrollSpeed } = usePreferences()
-
-  const [song, setSong] = useState<Song | null>((location.state as { song?: Song } | null)?.song ?? null)
   const [isPlaying, setIsPlaying] = useState(true)
+  const [fullscreen, setFullscreen] = useState(false)
+  const [fullscreenError, setFullscreenError] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const { progress, restart } = useAutoScroll(containerRef, scrollSpeed, isPlaying, Boolean(song))
+
+  useEffect(() => { if (song) recordRecentlyPlayed(song) }, [song])
+  useEffect(() => { if (progress >= 1) setIsPlaying(false) }, [progress])
+  useEffect(() => {
+    const sync = () => setFullscreen(document.fullscreenElement === stageRef.current)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
+
+  const handleRestart = useCallback(() => {
+    restart()
+    setIsPlaying(true)
+  }, [restart])
+
+  const togglePlayback = useCallback(() => {
+    if (progress >= 1) handleRestart()
+    else setIsPlaying((playing) => !playing)
+  }, [progress, handleRestart])
 
   useEffect(() => {
-    if (song || !id) return
-    getSong(id).then(setSong).catch(() => {})
-  }, [id, song])
-
-  const { progress, restart } = useAutoScroll(containerRef, scrollSpeed, isPlaying)
-
-  // Auto-pause once the lyrics have fully scrolled by - nothing left to show.
-  useEffect(() => {
-    if (progress >= 1 && isPlaying) setIsPlaying(false)
-  }, [progress, isPlaying])
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === ' ') {
-        e.preventDefault()
-        setIsPlaying((p) => !p)
-      } else if (e.key === 'Escape') {
-        navigate(`/songs/${id}`)
-      } else if (e.key === 'ArrowUp') {
-        setScrollSpeed(Math.min(150, scrollSpeed + 5))
-      } else if (e.key === 'ArrowDown') {
-        setScrollSpeed(Math.max(10, scrollSpeed - 5))
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !fullscreen) navigate(back)
+      if (event.target instanceof HTMLElement && event.target.closest('button, a, input, select, textarea, [contenteditable]')) return
+      if (event.key === ' ') {
+        event.preventDefault()
+        togglePlayback()
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault()
+        setScrollSpeed(Math.min(150, Math.max(10, scrollSpeed + (event.key === 'ArrowUp' ? 5 : -5))))
+      } else if (event.key.toLowerCase() === 'r') {
+        handleRestart()
       }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [id, navigate, scrollSpeed, setScrollSpeed])
+  }, [back, fullscreen, handleRestart, navigate, scrollSpeed, setScrollSpeed, togglePlayback])
 
-  function handleRestart() {
-    restart()
-    setIsPlaying(true)
-  }
-
-  if (!song) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-black text-white">
-        <p className="opacity-60">Loading...</p>
-      </div>
-    )
+  async function toggleFullscreen() {
+    setFullscreenError(false)
+    try {
+      if (fullscreen) await document.exitFullscreen()
+      else await stageRef.current?.requestFullscreen()
+    } catch {
+      setFullscreenError(true)
+    }
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-black text-white">
-      <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold opacity-80">{song.title}</p>
-          <p className="truncate text-xs opacity-50">{song.artist}</p>
+    <div className="performance-stage" ref={stageRef}>
+      <header className="stage-header">
+        <Link to={back} className="icon-button" aria-label="Exit performance mode"><ArrowLeft size={21} /></Link>
+        <div className="stage-title">
+          <strong>{song?.title ?? 'Performance mode'}</strong>
+          {song && <small>{song.artist} · {song.key} · {song.bpm} BPM{song.capo > 0 ? ` · Capo ${song.capo}` : ''}</small>}
         </div>
-        <button
-          type="button"
-          onClick={() => navigate(`/songs/${id}`)}
-          aria-label="Exit Play Mode"
-          className="flex h-9 w-9 items-center justify-center rounded-full text-xl opacity-70"
-        >
-          ×
-        </button>
-      </div>
-
-      <div
-        ref={containerRef}
-        className="chordsheet flex-1 overflow-x-auto overflow-y-auto px-4 pb-[40vh] sm:px-10"
-        style={{ fontSize: 'clamp(0.9rem, 1.2vw + 0.7rem, 1.6rem)' }}
-      >
-        <div className="mx-auto flex w-max min-w-full max-w-3xl flex-col gap-8 pt-[15vh]">
-          {song.sections.map((section, i) => (
-            <SectionBlock key={i} section={section} sectionIndex={i} />
-          ))}
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <ProgressBar progress={progress} />
-        <div className="flex flex-wrap items-center justify-center gap-4 px-4 py-3 sm:gap-8">
-          <button
-            type="button"
-            onClick={handleRestart}
-            aria-label="Restart"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-lg"
-            style={{ background: 'rgba(255,255,255,0.1)' }}
-          >
-            ⟲
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsPlaying((p) => !p)}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-            className="flex h-14 w-14 items-center justify-center rounded-full text-2xl font-bold"
-            style={{ background: 'var(--color-amber-400)', color: '#0b0a09' }}
-          >
-            {isPlaying ? '❚❚' : '▶'}
-          </button>
-
-          <SpeedControl speed={scrollSpeed} onChange={setScrollSpeed} />
-        </div>
-      </div>
+        {document.fullscreenEnabled && <button type="button" className="icon-button" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? 'Exit full screen' : 'Enter full screen'}>
+          {fullscreen ? <Minimize size={21} /> : <Maximize size={21} />}
+        </button>}
+      </header>
+      {fullscreenError && <p className="workspace-error" role="alert">The browser couldn’t enter full screen.</p>}
+      {error ? <div className="page-content"><CatalogState title="Couldn’t load the song" retry={retry}>Check your connection and try again.</CatalogState></div>
+        : !song ? <div className="page-content"><CardSkeletons /></div>
+        : <>
+          <div className="stage-sheet" ref={containerRef} tabIndex={0} aria-label="Scrollable performance chord sheet">
+            <SongSheet song={song} />
+          </div>
+          <footer className="stage-footer">
+            <ProgressBar progress={progress} />
+            <div className="stage-controls">
+              <button type="button" className="icon-button" onClick={handleRestart} aria-label="Restart"><RotateCcw size={21} /></button>
+              <button type="button" className="stage-play" onClick={togglePlayback} aria-label={isPlaying ? 'Pause' : 'Play'}>
+                {isPlaying ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
+              </button>
+              <div className="stage-speed"><Gauge size={19} /><SpeedControl speed={scrollSpeed} onChange={setScrollSpeed} /></div>
+            </div>
+          </footer>
+        </>}
     </div>
   )
 }

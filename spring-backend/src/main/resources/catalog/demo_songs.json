@@ -3524,5 +3524,1656 @@
       }
     ],
     "source": "platform"
+  },
+  {
+    "_id": "song-let-it-be",
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "key": "C",
+    "bpm": 72,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "english",
+      "rock",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 72
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-perfect",
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "key": "Ab",
+    "bpm": 63,
+    "capo": 1,
+    "difficulty": "beginner",
+    "tags": [
+      "english",
+      "pop",
+      "capo",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 63
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Em7",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Cadd9",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Cadd9",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-wonderwall",
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "key": "F#m",
+    "bpm": 87,
+    "capo": 2,
+    "difficulty": "intermediate",
+    "tags": [
+      "english",
+      "rock",
+      "capo",
+      "intermediate"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 87
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Em7",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Dsus4",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "A7sus4",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Cadd9",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Dsus4",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Em7",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-ilahi",
+    "title": "Ilahi",
+    "artist": "Arijit Singh · Pritam",
+    "key": "A",
+    "bpm": 102,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "bollywood",
+      "travel",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 102
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Dsus2",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Dsus2",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "E",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Dsus2",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-kabira",
+    "title": "Kabira",
+    "artist": "Pritam · Tochi Raina & Rekha Bhardwaj",
+    "key": "D",
+    "bpm": 120,
+    "capo": 0,
+    "difficulty": "intermediate",
+    "tags": [
+      "bollywood",
+      "acoustic",
+      "intermediate"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 120
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Bm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Bm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-tum-hi-ho",
+    "title": "Tum Hi Ho",
+    "artist": "Arijit Singh · Mithoon",
+    "key": "Fm",
+    "bpm": 94,
+    "capo": 0,
+    "difficulty": "advanced",
+    "tags": [
+      "bollywood",
+      "ballad",
+      "advanced"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 94
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Fm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Bbm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Eb",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Ab",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Db",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Bbm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C7",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Fm",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-channa-mereya",
+    "title": "Channa Mereya",
+    "artist": "Arijit Singh",
+    "key": "C",
+    "bpm": 85,
+    "capo": 0,
+    "difficulty": "intermediate",
+    "tags": [
+      "bollywood",
+      "acoustic",
+      "intermediate"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 85
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Dm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-tu-jaane-na",
+    "title": "Tu Jaane Na",
+    "artist": "Atif Aslam",
+    "key": "C",
+    "bpm": 84,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "bollywood",
+      "romantic",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 84
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-pehla-nasha",
+    "title": "Pehla Nasha",
+    "artist": "Udit Narayan & Sadhana Sargam",
+    "key": "F",
+    "bpm": 92,
+    "capo": 0,
+    "difficulty": "intermediate",
+    "tags": [
+      "bollywood",
+      "romantic",
+      "intermediate"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 92
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Bb",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Dm",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "Bb",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-tera-hone-laga-hoon",
+    "title": "Tera Hone Laga Hoon",
+    "artist": "Atif Aslam & Alisha Chinai",
+    "key": "G",
+    "bpm": 120,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "bollywood",
+      "pop",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 120
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Em",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Em",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-tum-se-hi",
+    "title": "Tum Se Hi",
+    "artist": "Mohit Chauhan",
+    "key": "C",
+    "bpm": 96,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "bollywood",
+      "romantic",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 96
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Dm",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-stand-by-me",
+    "title": "Stand by Me",
+    "artist": "Ben E. King",
+    "key": "A",
+    "bpm": 118,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "hollywood",
+      "soul",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 118
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "F#m",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "E",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "F#m",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "E",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-country-roads",
+    "title": "Take Me Home, Country Roads",
+    "artist": "John Denver",
+    "key": "A",
+    "bpm": 82,
+    "capo": 2,
+    "difficulty": "beginner",
+    "tags": [
+      "hollywood",
+      "folk",
+      "capo",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 82
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Em",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-cant-help-falling-in-love",
+    "title": "Can't Help Falling in Love",
+    "artist": "Elvis Presley",
+    "key": "C",
+    "bpm": 100,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "hollywood",
+      "ballad",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 100
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Em",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-hallelujah",
+    "title": "Hallelujah",
+    "artist": "Leonard Cohen",
+    "key": "C",
+    "bpm": 58,
+    "capo": 0,
+    "difficulty": "beginner",
+    "tags": [
+      "hollywood",
+      "folk",
+      "beginner"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 58
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "Am",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "F",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "C",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "G",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
+  },
+  {
+    "_id": "song-someone-like-you",
+    "title": "Someone Like You",
+    "artist": "Adele",
+    "key": "A",
+    "bpm": 68,
+    "capo": 0,
+    "difficulty": "intermediate",
+    "tags": [
+      "hollywood",
+      "pop",
+      "intermediate"
+    ],
+    "strumming_pattern": {
+      "pattern": "D D U U D U",
+      "bpm": 68
+    },
+    "sections": [
+      {
+        "name": "Verse",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "C#m",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "F#m",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Practice progression · 1",
+            "chords": [
+              {
+                "chord": "A",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 2",
+            "chords": [
+              {
+                "chord": "E",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 3",
+            "chords": [
+              {
+                "chord": "D",
+                "position": 0
+              }
+            ]
+          },
+          {
+            "lyrics": "Practice progression · 4",
+            "chords": [
+              {
+                "chord": "E",
+                "position": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "platform"
   }
 ]

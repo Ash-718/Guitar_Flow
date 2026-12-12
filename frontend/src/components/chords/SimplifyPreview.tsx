@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Modal } from '../ui/Modal'
 
 export interface SimplifyDiffEntry {
@@ -35,7 +36,7 @@ export function SimplifyPreview({ diff, onAccept, onReject }: Props) {
             style={{ borderColor: 'var(--border)', background: 'var(--surface-raised)' }}
           >
             <span style={{ color: 'var(--text-muted)' }}>{from}</span>
-            <span style={{ color: 'var(--text-muted)' }}>→</span>
+            <ArrowRight size={16} aria-hidden="true" style={{ color: 'var(--text-muted)' }} />
             <span style={{ color: 'var(--accent)' }}>{to}</span>
           </li>
         ))}
